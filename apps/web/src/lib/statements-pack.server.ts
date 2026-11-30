@@ -39,7 +39,8 @@ export type StatementsPackResult =
   | { ok: true; fileName: string; zip: Uint8Array }
 
 // Builds the zip of every bank statement uploaded for one bank account in one
-// financial year.
+// financial year, plus the last statement of the preceding year and the first
+// of the next one (when uploaded; never required).
 //
 // A statement belongs to the calendar month its reconciliation's statement
 // date falls in, and counts only once that reconciliation is linked to an
@@ -130,6 +131,21 @@ export async function buildStatementsPack(
       ok: false,
       status: 409,
       problem: "There are no statements uploaded for that financial year.",
+    }
+  }
+
+  // The statements either side of the year, for the auditor to tie the year's
+  // opening and closing balances to: the last month of the preceding financial
+  // year and the first month of the next. Included when uploaded, but never
+  // required, so they don't count as missing.
+  const firstMonth = index(yearMonths[0]!)
+  const surrounding = new Set([firstMonth - 1, firstMonth + 12])
+  for (const statement of statements) {
+    if (
+      surrounding.has(index(monthOf(statement.statementDate))) &&
+      !chosen.has(statement.uploadId)
+    ) {
+      chosen.set(statement.uploadId, statement)
     }
   }
 

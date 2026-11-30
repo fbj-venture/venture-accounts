@@ -103,13 +103,16 @@ function SortableCard({ bankAccount }: { bankAccount: BankAccountBalance }) {
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={`relative grow sm:basis-72 ${isDragging ? "z-10 opacity-80 shadow-lg" : ""}`}
+      // A fixed width (not growing) so a row holds at most four cards on a
+      // 1920px-wide screen: four 22rem cards plus gaps fit the content area
+      // beside the sidebar, a fifth does not.
+      className={`relative w-full sm:w-88 ${isDragging ? "z-10 opacity-80 shadow-lg" : ""}`}
     >
       <button
         type="button"
         ref={setActivatorNodeRef}
         aria-label={`Reorder ${bankAccount.name}`}
-        className="absolute top-3 right-3 z-10 cursor-grab touch-none rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
+        className="absolute top-3 right-3 z-10 cursor-grab touch-none rounded border border-border p-1 text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
         {...attributes}
         {...listeners}
       >

@@ -29,7 +29,10 @@ function RouteComponent() {
       <div className="flex w-full flex-col gap-5 pb-8 sm:flex-row sm:flex-wrap">
         <AddExpenseCard bankAccounts={bankAccounts} className="grow sm:max-w-md sm:basis-72" />
       </div>
-      <SortableBankAccountCards bankAccounts={bankAccounts} />
+      <fieldset className="rounded-lg border border-border px-5 pt-2 pb-5">
+        <legend className="px-2 text-sm font-medium">Bank Accounts</legend>
+        <SortableBankAccountCards bankAccounts={bankAccounts} />
+      </fieldset>
     </>
   )
 }

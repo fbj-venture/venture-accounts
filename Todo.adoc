@@ -20,20 +20,20 @@
 
 * [ ] Split transaction over multiple Accounts
 ** [ ] Select `split` from the Accounts drop-down to popup a dialog for adding split line
-* [ ] Security
-** [ ] Run GStack audit (https://github.com/garrytan/gstack)
 * [ ] Manually add transactions
 * [ ] Add a way to merge a manual transaction with a Bank feed transaction (e.g. if their dates are different)
 * [ ] Uploads
 ** [ ] Upload + Link invoices/receipts to JournalLines
 * [ ] Code audit
+* [ ] Security
+** [ ] Run GStack audit (https://github.com/garrytan/gstack)
 * [ ] Data
 ** [ ] Backups (manual/automatic/offline)
 
 == Reports
 
 * [ ] User
-** [ ] Trial ballance
+** [ ] Trial balance
 ** [ ] Profit and loss
 *** [ ] Investigation
 *** [ ] Show on page

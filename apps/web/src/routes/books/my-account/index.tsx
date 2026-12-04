@@ -8,6 +8,7 @@ import { createFileRoute, useRouter } from "@tanstack/react-router"
 import { CheckIcon, LinkIcon, SaveIcon, UserIcon } from "lucide-react"
 import { useRef, useState } from "react"
 import { authClient } from "#/lib/auth-client.ts"
+import { PasskeysCard } from "./-lib/passkeys-card.tsx"
 import { getGoogleLinkState, updateMyProfile } from "./-server/my-account.server.ts"
 
 export const Route = createFileRoute("/books/my-account/")({
@@ -201,6 +202,7 @@ function RouteComponent() {
           </form>
         </CardContent>
       </Card>
+      <PasskeysCard />
       {google.available ? (
         <Card className="mt-4 max-w-lg">
           <CardHeader>

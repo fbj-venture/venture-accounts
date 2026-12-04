@@ -108,7 +108,8 @@ function SecondFactor() {
       if (codeError) {
         return codeError.message ?? "That code wasn't accepted."
       }
-      await finished()
+      clearSessionCache(queryClient)
+      await navigate({ to: "/books/my-account" })
       return null
     })
 

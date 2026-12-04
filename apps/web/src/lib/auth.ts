@@ -19,6 +19,7 @@ import { sendEmail } from "@app/email/send"
 import { getCompanyName } from "./company-name.server.ts"
 import { requireEnrolledSameUser, secondFactor } from "./second-factor.server.ts"
 import { MIN_PASSWORD_LENGTH, passwordProblem } from "./password-policy.ts"
+import { trustedOrigins } from "./trusted-origins.ts"
 
 // Email clients load images from the web, so this must be a public absolute URL
 // (file is apps/web/public/img/venture-church.png). It will show broken in
@@ -54,13 +55,7 @@ function withSafeImage<T extends { image?: string | null }>(user: T): T {
 
 export const auth = betterAuth({
   baseURL: ENV.BETTER_AUTH_URL,
-  trustedOrigins: [
-    ENV.BETTER_AUTH_URL,
-    ...(ENV.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
-      .split(",")
-      .map((origin) => origin.trim())
-      .filter(Boolean),
-  ],
+  trustedOrigins: trustedOrigins(),
   secret: ENV.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {
     provider: "pg",
@@ -227,13 +222,7 @@ export const auth = betterAuth({
     passkey({
       rpID: new URL(ENV.BETTER_AUTH_URL).hostname,
       rpName: "Venture Accounts",
-      origin: [
-        ENV.BETTER_AUTH_URL,
-        ...(ENV.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
-          .split(",")
-          .map((origin) => origin.trim())
-          .filter(Boolean),
-      ],
+      origin: trustedOrigins(),
       authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
       // The plugin does not insist on user verification (PIN / biometric), so
       // it is checked here, along with whose passkey it is.

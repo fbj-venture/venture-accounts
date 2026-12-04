@@ -5,8 +5,8 @@ allowBuilds:
   esbuild: true
   lightningcss: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.2.0
-  vite-plus: 1.2.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
 minimumReleaseAgeExclude:
   - "@better-auth/core@1.7.13"
   - "@better-auth/drizzle-adapter@1.7.13"
@@ -19,6 +19,11 @@ minimumReleaseAgeExclude:
   - better-auth@1.7.13
 overrides:
   vite@*: "catalog:"
+  unzipper: ^0.12.5
+  lodash.isequal: file:./patches/lodash-isequal
+  archiver: ^7.0.1
+  archiver-utils>glob: ^15.0.0
+  uuid@8: ^11.1.1
 peerDependencyRules:
   allowAny:
     - vite

@@ -1,0 +1,7 @@
+{
+  "name": "lodash.isequal",
+  "version": "4.5.1-shim",
+  "private": true,
+  "description": "Shim for the deprecated lodash.isequal, backed by node:util isDeepStrictEqual (only used by exceljs > fast-csv, which this repo does not exercise)",
+  "main": "index.js"
+}

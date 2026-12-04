@@ -32,6 +32,7 @@ export type AccountTransaction = Awaited<ReturnType<typeof getUnPostedAccountTra
 export const getUnPostedAccountTransactions = createServerFn({ method: "GET" })
   .validator((accountId: number) => accountId)
   .handler(async ({ data: accountId }) => {
+    await requireUser()
     // The entry's other Journal Line(s) - the side already saved against a
     // Category, or the other bank's line for a matched Transfer - so the
     // table can show which account was chosen.

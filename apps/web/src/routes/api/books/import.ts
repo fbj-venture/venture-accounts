@@ -1,6 +1,11 @@
 import { readPdfStreamWithProgress, type ImportEvent } from "@app/bank-statement-importer"
 import { createFileRoute } from "@tanstack/react-router"
 import { getVerifiedSession } from "#/lib/auth-session.server.ts"
+import {
+  MAX_PDF_IMPORT_BYTES,
+  PDF_IMPORT_REQUEST_OVERHEAD_BYTES,
+  pdfTooLargeMessage,
+} from "#/lib/pdf-import.ts"
 
 // One event per phase, streamed to the client as Server-Sent Events so the
 // upload UI can show progress as it happens (upload received, extracting,
@@ -18,6 +23,13 @@ export const Route = createFileRoute("/api/books/import")({
         const session = await getVerifiedSession(request.headers)
         if (!session) {
           return new Response("Unauthorized", { status: 401 })
+        }
+
+        // Refuse an oversize upload before reading it: formData() buffers the
+        // whole body in memory.
+        const declaredLength = Number(request.headers.get("content-length"))
+        if (declaredLength > MAX_PDF_IMPORT_BYTES + PDF_IMPORT_REQUEST_OVERHEAD_BYTES) {
+          return new Response(pdfTooLargeMessage, { status: 413 })
         }
 
         const formData = await request.formData()
@@ -39,6 +51,11 @@ export const Route = createFileRoute("/api/books/import")({
           return new Response("Only PDF documents are supported.", {
             status: 400,
           })
+        }
+
+        // Also checked after parsing: Content-Length is absent on a chunked upload.
+        if (file.size > MAX_PDF_IMPORT_BYTES) {
+          return new Response(pdfTooLargeMessage, { status: 413 })
         }
 
         const encoder = new TextEncoder()

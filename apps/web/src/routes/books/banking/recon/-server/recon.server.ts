@@ -30,6 +30,7 @@ export type ReconForm = Awaited<ReturnType<typeof getReconForm>>
 export const getReconForm = createServerFn({ method: "GET" })
   .validator((bankAccountId: number) => bankAccountId)
   .handler(async ({ data: bankAccountId }) => {
+    await requireUser()
     const { openRecon, openingBalance, openingBalanceLocked, previousStatementDate } =
       await resolveReconSetup(bankAccountId)
     // The statement the open reconciliation is linked to, if any.
@@ -129,6 +130,7 @@ export type ReconHistoryItem = Awaited<ReturnType<typeof listReconHistory>>[numb
 export const listReconHistory = createServerFn({ method: "GET" })
   .validator((bankAccountId: number) => bankAccountId)
   .handler(async ({ data: bankAccountId }) => {
+    await requireUser()
     const rows = await db
       .select({
         id: recon.id,
@@ -281,6 +283,7 @@ export type ReconDetails = NonNullable<Awaited<ReturnType<typeof getReconDetails
 export const getReconDetails = createServerFn({ method: "GET" })
   .validator((reconId: number) => reconId)
   .handler(async ({ data: reconId }) => {
+    await requireUser()
     const [row] = await db
       .select({
         id: recon.id,

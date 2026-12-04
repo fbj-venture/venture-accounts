@@ -1,4 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from "#/components/ui/alert.tsx"
+import { MAX_PDF_IMPORT_BYTES, pdfTooLargeMessage } from "#/lib/pdf-import.ts"
 import { Button } from "#/components/ui/button.tsx"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "#/components/ui/field.tsx"
 import { Input } from "#/components/ui/input.tsx"
@@ -35,12 +36,17 @@ export function PdfImportForm({
     event.preventDefault()
     const form = event.currentTarget
     setEvents([])
-    setPending(true)
 
     const formData = new FormData(form)
     formData.set("layout", layout)
     // A blank description becomes the default one with the file's name after it.
     const file = formData.get("file")
+    // The server refuses it too; this saves uploading a file that will be turned away.
+    if (file instanceof File && file.size > MAX_PDF_IMPORT_BYTES) {
+      setEvents([{ phase: "error", message: pdfTooLargeMessage }])
+      return
+    }
+    setPending(true)
     if (String(formData.get("description") ?? "").trim() === "") {
       formData.set(
         "description",
